@@ -2,6 +2,13 @@
    Значения берутся из tokens.css. Расстояние между секциями одно: var(--space). */
 
 /* ---------- Шапка и меню ---------- */
+.btn { min-height: 46px; padding: 10px 19px; border-radius: var(--corner); font-weight: 540; }
+.btn::after { width: 8px; height: 8px; top: -2px; right: 6px; }
+.btn--small { min-height: 44px; }
+.btn--light { background: #e6e8df; color: #29392b; box-shadow: inset 0 0 0 1px #c4cbbd; }
+.btn:hover { outline: 1px solid #627861; outline-offset: 2px; }
+.btn:focus-visible { outline: 2px solid #314d38; outline-offset: 3px; }
+.btn:active { box-shadow: inset 0 3px 7px rgb(22 43 24 / 45%); }
 .head { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; gap: 2rem; padding: 0.9rem var(--gutter); background: rgb(244 243 238 / 88%); backdrop-filter: blur(10px); }
 .head .brand img { width: 2.6rem; height: auto; }
 .head nav { display: flex; gap: 1.6rem; margin-left: auto; font-size: 0.95rem; }
@@ -25,6 +32,7 @@
 
 /* ---------- Первый экран ---------- */
 .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(2rem, 5vw, 6rem); align-items: end; padding-top: clamp(1rem, 3vw, 3rem); }
+.hero > div { align-self: start; }
 .hero h1 { font: 250 clamp(2.6rem, 1.4rem + 4.2vw, 5.6rem)/0.98 var(--font-display); letter-spacing: -0.04em; }
 .hero h1 span { display: block; color: var(--ink-soft); }
 .hero h1 span + span { color: var(--green); padding-left: 0.9em; }
@@ -47,11 +55,25 @@
 .lead { margin-top: 1rem; max-width: 34rem; color: var(--ink-2); font-size: var(--fs-lead); line-height: 1.5; }
 
 /* ---------- Направления ---------- */
-.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.5rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4rem); margin-top: var(--space-in); }
-.grid .card:nth-child(even) { margin-top: 12%; }
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 4rem); margin-top: var(--space-in); }
+.card { display: grid; grid-row: span 4; grid-template-rows: subgrid; min-width: 0; }
+.card:nth-child(n+3) { margin-top: clamp(2.5rem, 5vw, 5rem); }
+.card-media { container-type: inline-size; aspect-ratio: 5 / 3; display: grid; align-items: end; justify-items: center; }
+.card-media .pop { width: min(100%, calc(60cqw * (var(--ar)))); }
+.quotes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.75rem), 1fr)); gap: 0 1.25rem; margin-top: 1rem; align-self: start; }
+.quote { display: grid; justify-items: start; align-content: start; }
+.quotes .quote { grid-row: span 2; grid-template-rows: subgrid; }
+.quote-label { color: var(--ink-2); font: 400 1rem/1.3 var(--font-text); }
+.quote-value { margin-top: .22rem; color: var(--green); font: 440 clamp(1.55rem, 2.5vw, 2.5rem)/1.12 var(--font-display); letter-spacing: -.055em; white-space: nowrap; }
+.quote-value small { font: 470 .55em/1 var(--font-text); letter-spacing: 0; }
+.hero-note .quote, .work .quote { margin-top: .6rem; }
+.hero-note .quote-value, .work .quote-value { font-size: clamp(1.5rem, 2.1vw, 2rem); }
+@media (min-width:641px) and (max-width:840px) {
+  .quotes { grid-template-columns: 1fr; }
+  .quote + .quote { margin-top: .65rem; }
+}
 .card h3 { margin-top: 1.1rem; font: 300 var(--fs-h3)/1.15 var(--font-display); letter-spacing: -0.02em; }
 .card p { margin-top: 0.4rem; color: var(--ink-2); max-width: 30rem; }
-.card .price { display: block; margin-top: 0.5rem; }
 .card .pop { transition: transform 0.6s var(--ease); }
 .card:hover .pop { transform: translateY(-6px); }
 .card:hover h3 { color: var(--green); }
@@ -85,7 +107,6 @@
 .work:hover .work-photo img { transform: scale(1.04); }
 .work h3 { margin-top: 1rem; font: 300 1.2rem/1.2 var(--font-display); letter-spacing: -0.02em; }
 .work p { margin-top: 0.3rem; color: var(--ink-2); font-size: 0.95rem; }
-.work .price { display: block; margin-top: 0.4rem; font-size: 0.95rem; }
 
 /* ---------- Вопросы ---------- */
 .faq .title { font-size: clamp(2.1rem, 1.3rem + 2.5vw, 3.9rem); }
@@ -151,6 +172,13 @@
 }
 @media (max-width: 640px) {
   .grid, .stops { grid-template-columns: 1fr; }
-  .grid .card:nth-child(even) { margin-top: 0; }
+  .card + .card { margin-top: 2.5rem; }
+  .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: .65rem; }
+  .quotes .quote-value { font-size: clamp(1.45rem, 6.2vw, 1.9rem); }
+  .quotes .quote:only-child { grid-column: 1 / -1; }
   .actions .btn { flex: 1 1 100%; }
+}
+@media (max-width: 359px) {
+  .quotes { grid-template-columns: 1fr; }
+  .quote + .quote { margin-top: .65rem; }
 }
